@@ -130,3 +130,6 @@ nav.top a.on { border-bottom-color: var(--gold); }
 .group .btn.interest.on { background: var(--accent); color: var(--on-accent); }
 .group .btn.interest[hidden] { display: none; }
 .interest-count { align-self: center; color: var(--muted); font-size: 15px; font-style: italic; }
+
+.hero p a { color: var(--accent); }
+.about-us .body a { color: var(--accent); }
