@@ -396,7 +396,8 @@
   }
 
   /* ---------- router ---------- */
-  async function route() {
+  async function route() { await routePage(); try { window.mkTrack && window.mkTrack(); } catch (_) {} }
+  async function routePage() {
     const { parts, query } = parseHash();
     window.scrollTo(0, 0);
     try {
