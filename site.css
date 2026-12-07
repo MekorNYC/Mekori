@@ -32,7 +32,7 @@ header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em
 main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 48px 20px; }
 .hero h2 { font-size: 32px; letter-spacing: -.03em; margin: 0 0 8px; }
 .hero p { color: var(--muted); margin: 0 0 32px; font-size: 17px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
 .card {
   display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
   box-shadow: var(--shadow); padding: 22px; color: var(--text); text-decoration: none;
@@ -114,3 +114,14 @@ nav.top a.on { border-bottom-color: var(--gold); }
 .faq summary { font-weight: 600; }
 .event .date { background: none; border: 1px solid var(--gold); }
 .event .mon, .event .num { font-family: var(--display); }
+
+.group { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); padding: 24px 26px; margin-bottom: 18px; }
+.group .kicker { font-family: var(--display); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.group h3 { font-family: var(--display); font-weight: 700; letter-spacing: .04em; font-size: 22px; margin: 4px 0 2px; }
+.group .heb { font-family: var(--hebrew); font-size: 20px; color: var(--accent); direction: rtl; text-align: left; }
+.group .about { margin: 12px 0 14px; line-height: 1.6; }
+.group dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0 0 16px; font-size: 16px; }
+.group dt { font-family: var(--display); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.group dd { margin: 0; }
+.group .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.group .btn { font-family: var(--display); letter-spacing: .08em; font-size: 14px; padding: 10px 18px; }
