@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events · Mekor NYC</title>
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%234f46e5'/><text x='8' y='12' font-size='10' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><div class="logo">M</div><h1>Mekor NYC</h1></a>
+  </header>
+  <nav class="top"><a href="../">Home</a><a href="../forums/">Forums</a><a href="../blog/">Blog</a><a href="../events/" class="on">Events</a><a href="../donate/">Donate</a></nav>
+  <main class="narrow">
+    <h2 class="page-title">Events</h2>
+    <p class="lede">What's coming up at Mekor NYC.</p>
+    <div id="upcoming"></div>
+    <div id="past-wrap" hidden><h3 class="sub-h">Past events</h3><div id="past"></div></div>
+  </main>
+  <footer>&copy; Mekor NYC</footer>
+  <script src="events.js"></script>
+  <script>
+  (function () {
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const day = d => new Date(d + 'T12:00:00');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const all = (window.EVENTS || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+    const up = all.filter(e => day(e.date) >= today), past = all.filter(e => day(e.date) < today).reverse();
+    const card = e => {
+      const d = day(e.date);
+      return `<article class="event">
+        <div class="date"><span class="mon">${d.toLocaleDateString(undefined, { month: 'short' })}</span><span class="num">${d.getDate()}</span></div>
+        <div class="info"><h3>${esc(e.title)}</h3>
+          <div class="meta">${d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}${e.time ? ' · ' + esc(e.time) : ''}${e.place ? ' · ' + esc(e.place) : ''}</div>
+          ${e.about ? `<p>${esc(e.about)}</p>` : ''}
+          ${/^https:\/\//i.test(e.link || '') ? `<a class="more" href="${esc(e.link)}" target="_blank" rel="noopener">More info &rarr;</a>` : ''}
+        </div></article>`;
+    };
+    document.getElementById('upcoming').innerHTML = up.length ? up.map(card).join('') : '<div class="post"><p class="note" style="margin:0">No upcoming events right now. Check back soon!</p></div>';
+    if (past.length) { document.getElementById('past-wrap').hidden = false; document.getElementById('past').innerHTML = past.map(card).join(''); }
+  })();
+  </script>
+</body>
+</html>
