@@ -1,49 +1,29 @@
-/* Forums — old-school link-aggregator layout, modern finish */
+/* Forums — Mekor Kollel NYC */
 :root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --border: #e3e6eb;
-  --text: #1c1e21;
-  --muted: #6b7280;
-  --faint: #a3a9b3;
-  --accent: #4f46e5;
-  --accent-soft: #eef0ff;
-  --link: #3b49df;
-  --visited: #7c3aed;
-  --up: #ff5a1f;
-  --down: #6d74ff;
-  --bar: #16181d;
-  --bar-text: #c9ced6;
-  --danger: #dc2626;
-  --radius: 10px;
-  --on-accent: #fff;
-  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+  --bg: #f4f1ea; --surface: #fbf9f4; --surface-2: #efe9dc; --border: #e2d9c6;
+  --text: #2a2a2a; --muted: #6b645a; --faint: #a69e8e;
+  --accent: #8a6d2b; --accent-soft: #efe6d0; --gold: #b8963e;
+  --link: #7a5c1e; --visited: #6b4f2a; --up: #b8862b; --down: #6d74ff;
+  --bar: #2a2a2a; --bar-text: #d8cfbd; --danger: #a3302a; --on-accent: #fbf9f4;
+  --radius: 6px;
+  --shadow: 0 1px 2px rgba(60,45,20,.05), 0 1px 3px rgba(60,45,20,.06);
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --display: Cinzel, "Trajan Pro", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1115;
-    --surface: #171a20;
-    --surface-2: #1e222a;
-    --border: #2a2f39;
-    --text: #e6e8ec;
-    --muted: #9aa1ad;
-    --faint: #5c6370;
-    --accent: #818cf8;
-    --accent-soft: #23264a;
-    --link: #8ea2ff;
-    --visited: #b69cff;
-    --bar: #0a0b0e;
-    --bar-text: #9aa1ad;
-    --on-accent: #0f1115;
-    --shadow: none;
+    --bg: #141311; --surface: #1d1b18; --surface-2: #26231f; --border: #34302a;
+    --text: #ece6da; --muted: #a59d8e; --faint: #6a6358;
+    --accent: #c9a54c; --accent-soft: #2e2818; --gold: #c9a54c;
+    --link: #d9b65e; --visited: #c4a77a; --up: #d9a640;
+    --bar: #0c0b0a; --bar-text: #a59d8e; --on-accent: #141311; --shadow: none;
   }
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 16px/1.5 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--link); text-decoration: none; }
@@ -83,9 +63,9 @@ button:hover { filter: brightness(1.08); }
 #logo { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; color: var(--text); text-decoration: none; }
 .logo-dot {
   width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; font-weight: 800; font-size: 17px;
+  background: none; border: 1px solid var(--gold); color: var(--accent); font-family: var(--display); font-weight: 700; font-size: 17px; border-radius: 50%;
 }
-#logo-text { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+#logo-text { font-family: var(--display); font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 #page-name { font-weight: 700; font-size: 15px; padding-bottom: 12px; }
 #page-name a { color: var(--text); }
 .tabmenu { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
@@ -163,7 +143,7 @@ button:hover { filter: brightness(1.08); }
 .thumb.link { background: var(--surface-2); color: var(--muted); }
 .thumb img { width: 72px; height: 54px; object-fit: cover; }
 .entry { flex: 1; min-width: 0; padding-top: 2px; }
-.entry .title { font-size: 16px; font-weight: 600; color: var(--text); margin-right: 4px; line-height: 1.3; }
+.entry .title { font-size: 18px; font-weight: 600; color: var(--text); margin-right: 4px; line-height: 1.3; }
 .entry .title:hover { color: var(--link); text-decoration: none; }
 .entry .title:visited { color: var(--visited); }
 .domain { font-size: 12px; color: var(--muted); }
@@ -245,3 +225,8 @@ code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-
   .thumb, .rank { display: none; }
   .nav-buttons { margin-left: 3.4em; }
 }
+
+#page-name, .titlebox h2, .login-form h3 { font-family: var(--display); letter-spacing: .05em; }
+.big-btn, button { font-family: var(--display); letter-spacing: .06em; }
+.buttons a, .buttons button { font-family: var(--serif); letter-spacing: 0; font-size: 13px; }
+#join-banner { font-weight: 500; font-size: 16px; }

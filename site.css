@@ -1,20 +1,23 @@
-/* Shared styles for Mekor NYC pages */
+/* Shared styles for Mekor Kollel NYC pages */
 :root {
-  --bg: #f5f6f8; --surface: #fff; --border: #e3e6eb; --text: #1c1e21; --muted: #6b7280;
-  --accent: #4f46e5; --accent-soft: #eef0ff; --on-accent: #fff;
-  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
-  --shadow-hover: 0 8px 24px rgba(16,24,40,.10);
+  --bg: #f4f1ea; --surface: #fbf9f4; --border: #e2d9c6; --text: #2a2a2a; --muted: #6b645a;
+  --accent: #8a6d2b; --gold: #b8963e; --accent-soft: #efe6d0; --on-accent: #fbf9f4;
+  --shadow: 0 1px 2px rgba(60,45,20,.05), 0 1px 3px rgba(60,45,20,.06);
+  --shadow-hover: 0 8px 24px rgba(60,45,20,.12);
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --display: Cinzel, "Trajan Pro", Georgia, serif;
+  --hebrew: "Frank Ruhl Libre", "Times New Roman", serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1115; --surface: #171a20; --border: #2a2f39; --text: #e6e8ec; --muted: #9aa1ad;
-    --accent: #818cf8; --accent-soft: #23264a; --on-accent: #0f1115; --shadow: none; --shadow-hover: 0 8px 24px rgba(0,0,0,.4);
+    --bg: #141311; --surface: #1d1b18; --border: #34302a; --text: #ece6da; --muted: #a59d8e;
+    --accent: #c9a54c; --gold: #c9a54c; --accent-soft: #2e2818; --on-accent: #141311; --shadow: none; --shadow-hover: 0 8px 24px rgba(0,0,0,.45);
   }
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
-  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 18px/1.55 var(--serif);
   -webkit-font-smoothing: antialiased; display: flex; flex-direction: column;
 }
 header {
@@ -27,17 +30,17 @@ header {
 }
 header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 48px 20px; }
-.hero h2 { font-size: 34px; letter-spacing: -.03em; margin: 0 0 8px; }
+.hero h2 { font-size: 32px; letter-spacing: -.03em; margin: 0 0 8px; }
 .hero p { color: var(--muted); margin: 0 0 32px; font-size: 17px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
 .card {
-  display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
   box-shadow: var(--shadow); padding: 22px; color: var(--text); text-decoration: none;
   transition: transform .15s, box-shadow .15s, border-color .15s;
 }
 .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
 .card .icon {
-  width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+  width: 44px; height: 44px; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
   display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px;
 }
 .card h3 { margin: 0 0 4px; font-size: 18px; }
@@ -53,7 +56,7 @@ nav.top a.on { color: var(--accent); border-bottom-color: var(--accent); }
 main.narrow { max-width: 720px; }
 .page-title { font-size: 32px; letter-spacing: -.03em; margin: 0 0 6px; }
 .lede { color: var(--muted); font-size: 17px; margin: 0 0 32px; }
-.post { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 24px 26px; margin-bottom: 18px; }
+.post { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); padding: 24px 26px; margin-bottom: 18px; }
 .post h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.01em; }
 .post h2 a { color: var(--text); text-decoration: none; }
 .post h2 a:hover { color: var(--accent); }
@@ -66,14 +69,14 @@ main.narrow { max-width: 720px; }
 .btn:hover { filter: brightness(1.08); }
 .btn.ghost { background: var(--accent-soft); color: var(--accent); }
 .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 8px 0 28px; }
-.option { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 20px; text-align: center; }
+.option { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); padding: 20px; text-align: center; }
 .option h3 { margin: 0 0 4px; font-size: 17px; }
 .option p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
 .note { color: var(--muted); font-size: 13px; }
 
 .faq { margin-top: 48px; }
 .faq h2 { font-size: 24px; letter-spacing: -.02em; margin: 0 0 14px; }
-.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 10px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); margin-bottom: 10px; }
 .faq summary { cursor: pointer; padding: 16px 20px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; color: var(--accent); font-size: 22px; font-weight: 500; line-height: 1; transition: transform .2s; }
@@ -81,8 +84,8 @@ main.narrow { max-width: 720px; }
 .faq details p { margin: 0; padding: 0 20px 18px; color: var(--muted); line-height: 1.6; }
 .faq a { color: var(--accent); }
 
-.event { display: flex; gap: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 14px; }
-.event .date { flex-shrink: 0; width: 62px; height: 66px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.event { display: flex; gap: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 14px; }
+.event .date { flex-shrink: 0; width: 62px; height: 66px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .event .mon { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
 .event .num { font-size: 26px; font-weight: 800; line-height: 1; }
 .event h3 { margin: 2px 0 4px; font-size: 18px; }
@@ -90,3 +93,24 @@ main.narrow { max-width: 720px; }
 .event p { margin: 8px 0 0; line-height: 1.6; }
 .event .more { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 700; font-size: 14px; text-decoration: none; }
 .sub-h { font-size: 18px; margin: 32px 0 12px; color: var(--muted); }
+
+/* Stone-inscription banner */
+header.banner { display: block; text-align: center; padding: 28px 20px 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.banner .brand { display: inline-block; color: var(--text); text-decoration: none; }
+.banner .heb { font-family: var(--hebrew); font-size: 24px; color: var(--accent); line-height: 1.2; }
+.banner .name { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 6vw, 44px); letter-spacing: .14em; text-transform: uppercase; line-height: 1.1; padding-left: .14em; }
+.banner .rule { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 8px 0 6px; }
+.banner .rule span { height: 1px; width: 80px; background: var(--gold); }
+.banner .rule em { font-style: normal; font-family: var(--display); font-size: 15px; letter-spacing: .45em; padding-left: .45em; color: var(--accent); }
+.banner .motto { font-style: italic; color: var(--muted); font-size: 17px; }
+nav.top { border-top: 0; }
+nav.top a { font-family: var(--display); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+nav.top a.on, nav.top a:hover { color: var(--accent); }
+nav.top a.on { border-bottom-color: var(--gold); }
+.hero h2, .page-title, .faq h2 { font-family: var(--display); font-weight: 700; letter-spacing: .04em; }
+.card h3, .post h2, .event h3, .option h3 { font-family: var(--display); font-weight: 700; letter-spacing: .04em; }
+.card .icon { font-family: var(--display); font-weight: 700; font-size: 18px; background: none; border: 1px solid var(--gold); color: var(--accent); border-radius: 50%; }
+.card:hover { border-color: var(--gold); }
+.faq summary { font-weight: 600; }
+.event .date { background: none; border: 1px solid var(--gold); }
+.event .mon, .event .num { font-family: var(--display); }
