@@ -406,7 +406,7 @@
     }
   }
 
-  $('#footer').innerHTML = `<a href="../">&larr; back to Mekor NYC</a>`;
+  $('#footer').innerHTML = `<a href="../">&larr; Mekor NYC home</a> &middot; <a href="../blog/">Blog</a> &middot; <a href="../donate/">Donate</a>`;
   window.addEventListener('hashchange', route);
   const showFatal = err => {
     console.error(err);

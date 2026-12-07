@@ -1,0 +1,72 @@
+/* Shared styles for Mekor NYC pages */
+:root {
+  --bg: #f5f6f8; --surface: #fff; --border: #e3e6eb; --text: #1c1e21; --muted: #6b7280;
+  --accent: #4f46e5; --accent-soft: #eef0ff; --on-accent: #fff;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  --shadow-hover: 0 8px 24px rgba(16,24,40,.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --surface: #171a20; --border: #2a2f39; --text: #e6e8ec; --muted: #9aa1ad;
+    --accent: #818cf8; --accent-soft: #23264a; --on-accent: #0f1115; --shadow: none; --shadow-hover: 0 8px 24px rgba(0,0,0,.4);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; display: flex; flex-direction: column;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 14px 20px; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.logo {
+  width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; font-weight: 800; font-size: 19px;
+}
+header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 48px 20px; }
+.hero h2 { font-size: 34px; letter-spacing: -.03em; margin: 0 0 8px; }
+.hero p { color: var(--muted); margin: 0 0 32px; font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow); padding: 22px; color: var(--text); text-decoration: none;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+.card .icon {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px;
+}
+.card h3 { margin: 0 0 4px; font-size: 18px; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.card .go { color: var(--accent); font-weight: 700; font-size: 14px; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; border-top: 1px solid var(--border); }
+
+header a.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+nav.top { display: flex; justify-content: center; gap: 4px; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 12px; }
+nav.top a { padding: 10px 14px; color: var(--muted); font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid transparent; }
+nav.top a:hover { color: var(--text); }
+nav.top a.on { color: var(--accent); border-bottom-color: var(--accent); }
+main.narrow { max-width: 720px; }
+.page-title { font-size: 32px; letter-spacing: -.03em; margin: 0 0 6px; }
+.lede { color: var(--muted); font-size: 17px; margin: 0 0 32px; }
+.post { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 24px 26px; margin-bottom: 18px; }
+.post h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.01em; }
+.post h2 a { color: var(--text); text-decoration: none; }
+.post h2 a:hover { color: var(--accent); }
+.post .meta { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.post .body p { margin: 0 0 12px; line-height: 1.65; }
+.post .more { color: var(--accent); font-weight: 700; font-size: 14px; text-decoration: none; }
+.back { display: inline-block; margin-bottom: 18px; color: var(--muted); font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--accent); }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: var(--accent-soft); color: var(--accent); }
+.options { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 8px 0 28px; }
+.option { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 20px; text-align: center; }
+.option h3 { margin: 0 0 4px; font-size: 17px; }
+.option p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.note { color: var(--muted); font-size: 13px; }
