@@ -101,6 +101,9 @@ button:hover { filter: brightness(1.08); }
 }
 #header-bottom-right .sep { margin: 0 6px; }
 
+#join-banner { background: var(--accent-soft); color: var(--text); border-bottom: 1px solid var(--border); padding: 10px 14px; text-align: center; font-size: 14px; font-weight: 600; }
+#join-banner a { color: var(--accent); text-decoration: underline; }
+#join-banner[hidden] { display: none; }
 #demo-banner { background: #fff8e1; color: #6b5b00; border-bottom: 1px solid #f1e3a0; padding: 6px 14px; font-size: 12px; }
 
 /* layout */

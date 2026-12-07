@@ -52,7 +52,10 @@
     const u = S.user();
     $('#header-bottom-right').innerHTML = u
       ? `<span class="user"><a href="#/user/${esc(u.username)}">${esc(u.username)}</a></span><span class="sep">|</span><a href="#" id="logout">logout</a>`
-      : `want to join? <a href="#/login">log in or sign up</a> in seconds.`;
+      : `<a href="#/login">log in</a><span class="sep">|</span><a href="#/login">sign up</a>`;
+    const jb = $('#join-banner');
+    jb.hidden = !!u;
+    jb.innerHTML = u ? '' : `To comment and post please <a href="#/login">create an account</a>.`;
     const lo = $('#logout');
     if (lo) lo.onclick = async e => { e.preventDefault(); await S.signOut(); route(); };
 
@@ -221,7 +224,7 @@
       }
     }
     const prefix = sub ? `#/r/${encodeURIComponent(subObj.name)}` : '#';
-    await renderChrome({ sub: subObj, title: sub ? subObj.title : null, pageName: sub ? subObj.name : null, pageHref: prefix + '/', tabs: sortTabs(prefix, sort) });
+    await renderChrome({ sub: subObj, title: sub ? subObj.title : null, pageName: sub ? subObj.name : null, pageHref: prefix + '/' });
     const posts = await S.listPosts({ sub: subObj?.name, sort });
     $('#content').innerHTML = listHtml(posts, page, `${prefix}/${sort}`);
   }
