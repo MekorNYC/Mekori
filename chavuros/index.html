@@ -44,7 +44,7 @@
         </dl>
         <div class="actions">
           ${ok(g.join) ? `<a class="btn" href="${esc(g.join)}" target="_blank" rel="noopener">Join this chavurah</a>` : ''}
-          <a class="btn ghost" href="../forums/">Discuss in the Forums</a>
+          <a class="btn ghost" href="../forums/${g.forum ? '#/r/' + encodeURIComponent(g.forum) : ''}">Go to this chavurah's forum</a>
         </div>
       </article>`).join('');
   })();

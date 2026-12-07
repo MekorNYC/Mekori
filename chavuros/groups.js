@@ -1,5 +1,6 @@
 // Chavuros (study groups). Edit any text between the quotes.
-// when, where, leader and join are optional. join can be a sign-up link or mailto:you@example.com
+// when, where, leader and join are optional. forum is the group's community name in the Forums.
+// join can be a sign-up link or mailto:you@example.com
 window.CHAVUROS = [
   {
     kicker: "Rambam",
@@ -9,7 +10,8 @@ window.CHAVUROS = [
     when: "",
     where: "",
     leader: "",
-    join: ""
+    join: "",
+    forum: "SeferHaMadda"
   },
   {
     kicker: "Talmud",
@@ -19,7 +21,8 @@ window.CHAVUROS = [
     when: "",
     where: "",
     leader: "",
-    join: ""
+    join: "",
+    forum: "AvodahZarah"
   },
   {
     kicker: "Talmud",
@@ -29,6 +32,7 @@ window.CHAVUROS = [
     when: "",
     where: "",
     leader: "",
-    join: ""
+    join: "",
+    forum: "BavaMetzia"
   }
 ];
