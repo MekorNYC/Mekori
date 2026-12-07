@@ -43,10 +43,6 @@
     subsCache = await S.listSubs();
     document.title = ctx.title ? `${ctx.title} : ${SITE}` : `${SITE}: ${cfg.tagline || ''}`;
     $('#logo-text').textContent = SITE;
-    $('#sr-bar').innerHTML =
-      `<a href="#/subreddits" class="more">more &raquo;</a>` +
-      `<a href="#/">front</a><span class="sep">-</span><a href="#/all">all</a><span class="sep"> | </span>` +
-      subsCache.slice(0, 30).map(s => `<a href="#/r/${esc(s.name)}">${esc(s.name)}</a>`).join('<span class="sep">-</span>');
 
     $('#page-name').innerHTML = ctx.pageName ? `<a href="${ctx.pageHref || '#'}">${esc(ctx.pageName)}</a>` : '';
 
@@ -71,8 +67,7 @@
     let side = `
       <div class="side-box search-box"><form id="search-form"><input name="q" placeholder="search" value="${esc(ctx.q || '')}"></form></div>
       <div class="side-box">
-        <a class="big-btn" href="#/submit${submitQs}${submitQs ? '&' : '?'}kind=link">Submit a new link</a>
-        <a class="big-btn" href="#/submit${submitQs}${submitQs ? '&' : '?'}kind=text">Submit a new text post</a>
+        <a class="big-btn" href="#/submit${submitQs}">Submit a post</a>
       </div>`;
     if (sub) {
       side += `<div class="side-box titlebox"><h2><a href="#/r/${esc(sub.name)}">f/${esc(sub.name)}</a></h2>
@@ -134,19 +129,17 @@
     return `<div class="midcol" data-kind="${kind}" data-id="${item.id}" data-base="${base}" data-vote="${item.myVote || 0}">
       <button class="arrow up ${item.myVote > 0 ? 'on' : ''}" title="upvote" aria-label="upvote"></button>
       ${showScore ? `<div class="score ${cls}">${item.score}</div>` : ''}
-      <button class="arrow down ${item.myVote < 0 ? 'on' : ''}" title="downvote" aria-label="downvote"></button>
     </div>`;
   }
   document.addEventListener('click', async e => {
     const a = e.target.closest('.arrow'); if (!a) return;
     const col = a.closest('.midcol');
     if (!S.user()) { requireLogin(); return; }
-    const cur = Number(col.dataset.vote), dir = a.classList.contains('up') ? 1 : -1;
-    const next = cur === dir ? 0 : dir;
+    const cur = Number(col.dataset.vote);
+    const next = cur === 1 ? 0 : 1;
     const apply = v => {
       col.dataset.vote = v;
       col.querySelector('.up').classList.toggle('on', v > 0);
-      col.querySelector('.down').classList.toggle('on', v < 0);
       const sc = col.querySelector('.score') || col.closest('.comment')?.querySelector(':scope > .entry .points');
       if (sc) {
         const n = Number(col.dataset.base) + v;
@@ -315,17 +308,13 @@
   /* ---------- submit ---------- */
   async function viewSubmit(query) {
     if (!requireLogin()) return;
-    await renderChrome({ pageName: 'submit', title: 'submit' });
-    let kind = query.get('kind') === 'text' ? 'text' : 'link';
+    await renderChrome({ pageName: 'submit a post', title: 'submit a post' });
     const sr = query.get('sr') || '';
     const draw = () => {
       $('#content').innerHTML = `<div class="form">
-        <div class="form-tabs"><button data-k="link" class="${kind === 'link' ? 'on' : ''}">link</button><button data-k="text" class="${kind === 'text' ? 'on' : ''}">text</button></div>
         <form id="submit-form">
           <div class="field"><label>title</label><input type="text" name="title" maxlength="300" required></div>
-          ${kind === 'link'
-            ? `<div class="field"><label>url</label><input type="url" name="url" placeholder="https://" required><div class="hint">image links (.jpg .png .gif) show a picture</div></div>`
-            : `<div class="field"><label>text <span class="hint">(optional)</span></label><textarea name="body"></textarea><div class="hint">**bold**, *italic*, [link](https://...), &gt; quote</div></div>`}
+          <div class="field"><label>text <span class="hint">(optional)</span></label><textarea name="body"></textarea><div class="hint">**bold**, *italic*, &gt; quote</div></div>
           <div class="field"><label>choose where to post</label>
             <select name="sub" required><option value="">-- pick a community --</option>
             ${subsCache.map(s => `<option ${s.name.toLowerCase() === sr.toLowerCase() ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
@@ -333,12 +322,10 @@
           <div class="err"></div>
           <button class="save" type="submit">submit</button>
         </form></div>`;
-      $('#content').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { kind = b.dataset.k; draw(); });
       $('#submit-form').onsubmit = async e => {
         e.preventDefault();
         const v = Object.fromEntries(new FormData(e.target));
-        if (v.url && !safeUrl(v.url)) { $('.form .err').textContent = 'URL must start with http:// or https://'; return; }
-        try { const id = await S.createPost({ sub: v.sub, title: v.title.trim(), url: v.url, body: v.body }); go(`#/r/${encodeURIComponent(v.sub)}/comments/${id}`); }
+        try { const id = await S.createPost({ sub: v.sub, title: v.title.trim(), body: v.body }); go(`#/r/${encodeURIComponent(v.sub)}/comments/${id}`); }
         catch (err) { $('.form .err').textContent = err.message; }
       };
     };
@@ -419,7 +406,7 @@
     }
   }
 
-  $('#footer').innerHTML = `${esc(SITE)} &middot; built with plain HTML, hosted on GitHub Pages`;
+  $('#footer').innerHTML = `<a href="../">&larr; back to Mekori</a>`;
   window.addEventListener('hashchange', route);
   const showFatal = err => {
     console.error(err);

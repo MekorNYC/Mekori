@@ -4,7 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mekori</title>
-<meta http-equiv="refresh" content="0; url=forums/">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%234f46e5'/><text x='8' y='12' font-size='10' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>">
+<style>
+  :root {
+    --bg: #f5f6f8; --surface: #fff; --border: #e3e6eb; --text: #1c1e21; --muted: #6b7280;
+    --accent: #4f46e5; --accent-soft: #eef0ff;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+    --shadow-hover: 0 8px 24px rgba(16,24,40,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --surface: #171a20; --border: #2a2f39; --text: #e6e8ec; --muted: #9aa1ad;
+      --accent: #818cf8; --accent-soft: #23264a; --shadow: none; --shadow-hover: 0 8px 24px rgba(0,0,0,.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; display: flex; flex-direction: column;
+  }
+  header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 14px 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .logo {
+    width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; font-weight: 800; font-size: 19px;
+  }
+  header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 48px 20px; }
+  .hero h2 { font-size: 34px; letter-spacing: -.03em; margin: 0 0 8px; }
+  .hero p { color: var(--muted); margin: 0 0 32px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow); padding: 22px; color: var(--text); text-decoration: none;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+  .card .icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 18px; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .card .go { color: var(--accent); font-weight: 700; font-size: 14px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; border-top: 1px solid var(--border); }
+</style>
 </head>
-<body><a href="forums/">Go to Forums</a></body>
+<body>
+  <header>
+    <div class="logo">M</div>
+    <h1>Mekori</h1>
+  </header>
+  <main>
+    <section class="hero">
+      <h2>Welcome to Mekori</h2>
+      <p>Pick a spot to get started.</p>
+    </section>
+    <section class="grid">
+      <a class="card" href="forums/">
+        <div class="icon">💬</div>
+        <h3>Forums</h3>
+        <p>Start a conversation, share what's on your mind, and upvote the best posts.</p>
+        <span class="go">Go to Forums &rarr;</span>
+      </a>
+    </section>
+  </main>
+  <footer>&copy; Mekori</footer>
+</body>
 </html>
