@@ -133,3 +133,4 @@ nav.top a.on { border-bottom-color: var(--gold); }
 
 .hero p a { color: var(--accent); }
 .about-us .body a { color: var(--accent); }
+.faq.faq-first { margin-top: 0; }
