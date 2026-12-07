@@ -125,3 +125,8 @@ nav.top a.on { border-bottom-color: var(--gold); }
 .group dd { margin: 0; }
 .group .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .group .btn { font-family: var(--display); letter-spacing: .08em; font-size: 14px; padding: 10px 18px; }
+
+.group .btn.interest { border: 1px solid var(--gold); background: none; color: var(--accent); cursor: pointer; font-family: var(--display); letter-spacing: .08em; font-size: 14px; }
+.group .btn.interest.on { background: var(--accent); color: var(--on-accent); }
+.group .btn.interest[hidden] { display: none; }
+.interest-count { align-self: center; color: var(--muted); font-size: 15px; font-style: italic; }

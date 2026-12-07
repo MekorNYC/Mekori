@@ -111,6 +111,8 @@
         v.username = (v.username || '').trim();
         try {
           if (f.dataset.auth === 'in') await S.signIn(v); else await S.signUp(v);
+          let ret = null; try { ret = localStorage.getItem('mekorReturnTo'); localStorage.removeItem('mekorReturnTo'); } catch (_) {}
+          if (ret && ret.startsWith(location.origin)) { location.href = ret; return; }
           const back = sessionStorage.getItem('afterLogin');
           sessionStorage.removeItem('afterLogin');
           if (back && back !== location.hash) go(back); else route();
