@@ -226,7 +226,16 @@
     const prefix = sub ? `#/r/${encodeURIComponent(subObj.name)}` : '#';
     await renderChrome({ sub: subObj, title: sub ? subObj.title : null, pageName: sub ? subObj.name : null, pageHref: prefix + '/' });
     const posts = await S.listPosts({ sub: subObj?.name, sort });
-    $('#content').innerHTML = listHtml(posts, page, `${prefix}/${sort}`);
+    const head = subObj ? `<div class="sub-head">
+        <a class="sub-back" href="#/">&larr; All forums</a>
+        <div class="sub-kicker">f/${esc(subObj.name)}</div>
+        <h2>${esc(subObj.title || subObj.name)}</h2>
+        ${subObj.description ? `<p>${esc(subObj.description)}</p>` : ''}
+        <a class="sub-post" href="#/submit?sr=${encodeURIComponent(subObj.name)}">Write a post in this forum</a>
+      </div>` : '';
+    const list = posts.length ? listHtml(posts, page, `${prefix}/${sort}`)
+      : `<div class="empty">${subObj ? 'No posts in this forum yet. Be the first to start a discussion.' : "there doesn't seem to be anything here"}</div>`;
+    $('#content').innerHTML = head + list;
   }
 
   async function viewSearch(query) {

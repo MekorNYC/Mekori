@@ -230,3 +230,11 @@ code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-
 .big-btn, button { font-family: var(--display); letter-spacing: .06em; }
 .buttons a, .buttons button { font-family: var(--serif); letter-spacing: 0; font-size: 13px; }
 #join-banner { font-weight: 500; font-size: 16px; }
+
+.sub-head { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); padding: 18px 22px 20px; margin: 0 0 16px; }
+.sub-back { font-size: 14px; color: var(--muted); }
+.sub-kicker { font-family: var(--display); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-top: 10px; }
+.sub-head h2 { font-family: var(--display); font-size: 24px; letter-spacing: .04em; margin: 4px 0 6px; }
+.sub-head p { margin: 0 0 14px; color: var(--muted); }
+.sub-post { display: inline-block; font-family: var(--display); letter-spacing: .06em; font-size: 13px; font-weight: 700; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+.sub-post:hover { text-decoration: none; filter: brightness(1.08); }
