@@ -116,7 +116,7 @@ nav.top a.on { border-bottom-color: var(--gold); }
 .event .mon, .event .num { font-family: var(--display); }
 
 .group { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); padding: 24px 26px; margin-bottom: 18px; }
-.group .kicker { font-family: var(--display); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.group .kicker { font-family: var(--serif); font-size: 16px; font-style: italic; letter-spacing: 0; color: var(--accent); }
 .group h3 { font-family: var(--display); font-weight: 700; letter-spacing: .04em; font-size: 22px; margin: 4px 0 2px; }
 .group .heb { font-family: var(--hebrew); font-size: 20px; color: var(--accent); direction: rtl; text-align: left; }
 .group .about { margin: 12px 0 14px; line-height: 1.6; }

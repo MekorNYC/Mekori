@@ -15,9 +15,9 @@ window.CHAVUROS = [
   },
   {
     kicker: "Talmud",
-    title: "Avodah Zarah, Chapter 5",
-    hebrew: "מסכת עבודה זרה · פרק ה",
-    about: "The fifth chapter of Masechta Avodah Zarah, learned with the commentaries and through to the halacha.",
+    title: "Avodah Zarah, Chapter 3",
+    hebrew: "מסכת עבודה זרה · פרק ג",
+    about: "The third chapter of Masechta Avodah Zarah, learned with the commentaries and through to the halacha.",
     when: "",
     where: "",
     leader: "",
