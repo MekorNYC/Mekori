@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog · Mekor Kollel NYC</title>
+<title>Blogs &amp; Links · Mekor Kollel NYC</title>
 <meta name="theme-color" content="#2a2a2a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232a2a2a'/><text x='8' y='12' font-size='10' text-anchor='middle' fill='%23c9a54c' font-family='Georgia' font-weight='bold'>M</text></svg>">
-<link rel="stylesheet" href="../site.css?v=15">
+<link rel="stylesheet" href="../site.css?v=16">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6G3QZ9RH40"></script>
 <script>
@@ -32,12 +32,13 @@
     </a>
   </header>
   <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.innerHTML=o?'&times; Close':'&#9776; Menu'">&#9776; Menu</button>
-  <nav class="top" id="site-nav"><a href="../">Home</a><a href="../chavuros/">Chavuros</a><a href="../forums/">Forums</a><a href="../blog/" class="on">Blog</a><a href="../events/">Events</a><a href="../about/">About</a><a href="../donate/">Donate</a></nav>
-  <main class="narrow">
+  <nav class="top" id="site-nav"><a href="../">Home</a><a href="../chavuros/">Chavuros</a><a href="../forums/">Forums</a><a href="../blog/" class="on">Blogs &amp; Links</a><a href="../events/">Events</a><a href="../about/">About</a><a href="../donate/">Donate</a></nav>
+  <main class="narrow" id="main">
     <div id="blog"></div>
   </main>
   <footer>&copy; Mekor Kollel NYC</footer>
   <script src="posts.js?v=10"></script>
+  <script src="links.js?v=1"></script>
   <script>
   (function () {
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -45,25 +46,28 @@
     const paras = t => t.trim().split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}</p>`).join('');
     const posts = (window.BLOG_POSTS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
     const el = document.getElementById('blog');
+    const main = document.getElementById('main');
+    const links = window.BLOG_LINKS || [];
+    const card = l => `<a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener">
+      <div class="tag">${esc(l.label)}</div><h3>${esc(l.title)}</h3>${l.meta ? `<div class="meta">${esc(l.meta)}</div>` : ''}
+      <p>${esc(l.description)}</p><span class="go">Visit &rarr;</span></a>`;
+    const col = (name, sub, key) => { const items = links.filter(l => l.column === key); return `<section class="link-col"><h3 class="col-h">${name}</h3><p class="col-sub">${sub}</p>${items.length ? items.map(card).join('') : '<p class="note">Coming soon.</p>'}</section>`; };
     function render() {
       const slug = location.hash.replace(/^#\/?/, '');
       const p = slug && posts.find(x => x.slug === slug);
       if (p) {
+        main.classList.add('narrow');
         document.title = `${p.title} · Mekor Kollel NYC`;
         el.innerHTML = `<a class="back" href="#">&larr; All posts</a>
           <article class="post"><h2>${esc(p.title)}</h2>
           <div class="meta">${fmt(p.date)}${p.author ? ' · ' + esc(p.author) : ''}</div>
           <div class="body">${paras(p.body)}</div></article>`;
       } else {
-        document.title = 'Blog · Mekor Kollel NYC';
-        el.innerHTML = `<h2 class="page-title">Blog</h2><p class="lede">News, updates and longer reads.</p>` +
-          (posts.length ? posts.map(p => {
-            const first = p.body.trim().split(/\n\s*\n/)[0];
-            return `<article class="post"><h2><a href="#${esc(p.slug)}">${esc(p.title)}</a></h2>
-              <div class="meta">${fmt(p.date)}${p.author ? ' · ' + esc(p.author) : ''}</div>
-              <div class="body">${paras(first)}</div>
-              <a class="more" href="#${esc(p.slug)}">Read more &rarr;</a></article>`;
-          }).join('') : '<p class="note">No posts yet.</p>');
+        main.classList.remove('narrow');
+        document.title = 'Blogs & Links · Mekor Kollel NYC';
+        el.innerHTML = `<h2 class="page-title">Blogs &amp; Links</h2><p class="lede">Blogs, podcasts and reads we recommend.</p>` +
+          
+          `<div class="link-cols">${col('Channels &amp; Main Pages', 'Podcasts, YouTube channels and whole blogs.', 'main')}${col('Odds &amp; Ends', 'Single posts and articles worth reading.', 'odds')}</div>`;
       }
       window.scrollTo(0, 0);
       try { window.mkTrack && window.mkTrack(); } catch (_) {}
