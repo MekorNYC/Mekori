@@ -199,3 +199,10 @@ header.banner .brand { position: relative; z-index: 1; }
 .form-status.err { color: #c0573f; }
 .donate-title { font-size: 26px; }
 @media (max-width: 760px) { .contact { padding: 18px; } .contact .row { grid-template-columns: 1fr; } }
+
+/* Link card thumbnails */
+.link-card.has-thumb { display: flex; gap: 16px; align-items: flex-start; }
+.link-card .thumb { flex: 0 0 96px; width: 96px; height: 96px; border-radius: 6px; border: 1px solid var(--border); object-fit: cover; background: var(--accent-soft); }
+.link-card .thumb.contain { object-fit: contain; padding: 4px; background: #e9e6df; }
+.link-card .txt { min-width: 0; flex: 1; }
+@media (max-width: 420px) { .link-card .thumb { flex-basis: 72px; width: 72px; height: 72px; } }

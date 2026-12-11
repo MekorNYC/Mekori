@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232a2a2a'/><text x='8' y='12' font-size='10' text-anchor='middle' fill='%23c9a54c' font-family='Georgia' font-weight='bold'>M</text></svg>">
-<link rel="stylesheet" href="../site.css?v=19">
+<link rel="stylesheet" href="../site.css?v=20">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6G3QZ9RH40"></script>
 <script>
@@ -39,7 +39,7 @@
   </main>
   <footer>&copy; Mekor Kollel NYC</footer>
   <script src="posts.js?v=10"></script>
-  <script src="links.js?v=1"></script>
+  <script src="links.js?v=2"></script>
   <script>
   (function () {
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,9 +49,9 @@
     const el = document.getElementById('blog');
     const main = document.getElementById('main');
     const links = window.BLOG_LINKS || [];
-    const card = l => `<a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener">
+    const card = l => `<a class="link-card${l.image ? ' has-thumb' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${l.image ? `<img class="thumb${l.fit === 'contain' ? ' contain' : ''}" src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="txt">
       <div class="tag">${esc(l.label)}</div><h3>${esc(l.title)}</h3>${l.meta ? `<div class="meta">${esc(l.meta)}</div>` : ''}
-      <p>${esc(l.description)}</p><span class="go">Visit &rarr;</span></a>`;
+      <p>${esc(l.description)}</p><span class="go">Visit &rarr;</span></div></a>`;
     const col = (name, sub, key) => { const items = links.filter(l => l.column === key); return `<section class="link-col"><h3 class="col-h">${name}</h3><p class="col-sub">${sub}</p>${items.length ? items.map(card).join('') : '<p class="note">Coming soon.</p>'}</section>`; };
     function render() {
       const slug = location.hash.replace(/^#\/?/, '');
