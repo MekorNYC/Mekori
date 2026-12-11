@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Donate · Mekor Kollel NYC</title>
+<title>Contact &amp; Donate · Mekor Kollel NYC</title>
 <meta name="theme-color" content="#2a2a2a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232a2a2a'/><text x='8' y='12' font-size='10' text-anchor='middle' fill='%23c9a54c' font-family='Georgia' font-weight='bold'>M</text></svg>">
-<link rel="stylesheet" href="../site.css?v=18">
+<link rel="stylesheet" href="../site.css?v=19">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6G3QZ9RH40"></script>
 <script>
@@ -29,15 +29,50 @@
     </a>
   </header>
   <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.innerHTML=o?'&times; Close':'&#9776; Menu'">&#9776; Menu</button>
-  <nav class="top" id="site-nav"><a href="../">Home</a><a href="../chavuros/">Chavuros</a><a href="../forums/">Forums</a><a href="../blog/">Blogs &amp; Links</a><a href="../events/">Events</a><a href="../about/">About</a><a href="../donate/" class="on">Donate</a></nav>
+  <nav class="top" id="site-nav"><a href="../">Home</a><a href="../chavuros/">Chavuros</a><a href="../forums/">Forums</a><a href="../blog/">Blogs &amp; Links</a><a href="../events/">Events</a><a href="../about/">About</a><a href="../donate/" class="on">Contact &amp; Donate</a></nav>
   <main class="narrow">
-    <h2 class="page-title">Support Mekor Kollel NYC</h2>
+    <h2 class="page-title">Contact Us</h2>
+    <p class="lede">Questions, ideas, or want to join a chavurah? Send us a message and we'll get back to you.</p>
+    <form class="contact" id="contact" novalidate>
+      <div class="row">
+        <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <label>Message <textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+      <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit">Send message</button>
+      <p class="form-status" id="contact-status" role="status"></p>
+    </form>
+
+    <h2 class="page-title donate-title">Support Mekor Kollel NYC</h2>
     <p class="lede">Your donation helps keep Mekor Kollel NYC running. Every gift, big or small, makes a difference. Thank you!</p>
     <div class="options" id="options"></div>
     <p class="note" id="note"></p>
   </main>
   <footer>&copy; Mekor Kollel NYC</footer>
   <script>
+  // Contact form: paste the Apps Script web app URL between the quotes.
+  const CONTACT_URL = "https://script.google.com/macros/s/AKfycbykNJmsqapACzHstAwsgJ4_PmQEgMxuNORgrtcJT6Ky82vKAORNfdbAavd319AXRnpl4Q/exec";
+  (function () {
+    const f = document.getElementById('contact'), st = document.getElementById('contact-status');
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const d = new FormData(f);
+      if (!d.get('name').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.get('email')) || !d.get('message').trim()) {
+        st.textContent = 'Please fill in your name, a valid email and a message.'; st.className = 'form-status err'; return;
+      }
+      if (!CONTACT_URL) { st.textContent = 'The contact form is almost ready. Please check back soon.'; st.className = 'form-status err'; return; }
+      const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        await fetch(CONTACT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
+        f.reset(); st.textContent = "Thanks! Your message was sent. We'll be in touch."; st.className = 'form-status ok';
+        try { gtag('event', 'contact_submit'); } catch (_) {}
+      } catch (_) {
+        st.textContent = 'Sorry, something went wrong. Please try again.'; st.className = 'form-status err';
+      }
+      btn.disabled = false; btn.textContent = 'Send message';
+    });
+  })();
   // Paste each donation link between the quotes. Options left blank show as "coming soon".
   const DONATE_LINKS = [
     { name: "PayPal", about: "Card or PayPal balance", url: "" },

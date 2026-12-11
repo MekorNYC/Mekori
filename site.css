@@ -183,3 +183,19 @@ header.banner .brand { position: relative; z-index: 1; }
   .banner .ms { font-size: 14px; padding: 10px 12px; opacity: .12; }
   .banner .ms-fade { background: radial-gradient(ellipse 260px 150px at 50% 48%, var(--surface) 55%, transparent 100%); }
 }
+
+/* Contact form */
+.contact { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); padding: 24px 26px; margin-bottom: 48px; display: flex; flex-direction: column; gap: 16px; }
+.contact .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact label { display: flex; flex-direction: column; gap: 6px; font-family: var(--display); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.contact input, .contact textarea { font: 17px/1.5 var(--serif); color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.contact textarea { resize: vertical; min-height: 140px; }
+.contact input:focus, .contact textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--accent-soft); }
+.contact .btn { align-self: flex-start; border: 0; cursor: pointer; font-family: var(--display); letter-spacing: .08em; font-size: 14px; }
+.contact .btn:disabled { opacity: .6; cursor: default; }
+.contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { margin: 0; font-size: 16px; min-height: 1em; }
+.form-status.ok { color: var(--accent); }
+.form-status.err { color: #c0573f; }
+.donate-title { font-size: 26px; }
+@media (max-width: 760px) { .contact { padding: 18px; } .contact .row { grid-template-columns: 1fr; } }
