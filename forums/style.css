@@ -56,8 +56,7 @@ button:hover { filter: brightness(1.08); }
 #header {
   background: var(--surface); border-bottom: 1px solid var(--border);
   display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-  padding: 10px 14px 0; position: sticky; top: 0; z-index: 10;
-  backdrop-filter: saturate(180%) blur(8px);
+  padding: 10px 14px 0;
 }
 #header-bottom-left { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 4px 10px; }
 #logo { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; color: var(--text); text-decoration: none; }
@@ -71,7 +70,7 @@ button:hover { filter: brightness(1.08); }
 .tabmenu { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
 .tabmenu a {
   display: block; padding: 8px 12px 10px; color: var(--muted); font-weight: 600; font-size: 13px;
-  border-bottom: 2px solid transparent; text-transform: lowercase;
+  border-bottom: 2px solid transparent; font-family: var(--display); text-transform: uppercase; letter-spacing: .12em; font-weight: 500;
 }
 .tabmenu a:hover { color: var(--text); text-decoration: none; }
 .tabmenu li.selected a { color: var(--accent); border-bottom-color: var(--accent); }
@@ -219,7 +218,7 @@ code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-
   #footer { order: 3; }
   #side { float: none; width: auto; margin: 12px; }
   #content { margin: 8px; }
-  #header { position: static; flex-direction: column; align-items: stretch; padding-top: 8px; }
+  #header { flex-direction: column; align-items: stretch; padding-top: 8px; }
   #header-bottom-right { padding-bottom: 8px; }
   .tabmenu { flex-wrap: wrap; }
   .thumb, .rank { display: none; }
@@ -238,3 +237,35 @@ code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-
 .sub-head p { margin: 0 0 14px; color: var(--muted); }
 .sub-post { display: inline-block; font-family: var(--display); letter-spacing: .06em; font-size: 13px; font-weight: 700; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
 .sub-post:hover { text-decoration: none; filter: brightness(1.08); }
+
+/* Site banner + menu (same as the rest of the site) */
+:root { --hebrew: "Frank Ruhl Libre", "Times New Roman", serif; }
+header.banner { display: block; text-align: center; padding: 28px 20px 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.banner .brand { display: inline-block; color: var(--text); text-decoration: none; }
+.banner .brand:hover { text-decoration: none; }
+.banner .heb { font-family: var(--hebrew); font-size: 24px; color: var(--accent); line-height: 1.2; }
+.banner .name { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 6vw, 44px); letter-spacing: .14em; text-transform: uppercase; line-height: 1.1; padding-left: .14em; }
+.banner .rule { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 8px 0 6px; }
+.banner .rule span { height: 1px; width: 80px; background: var(--gold); }
+.banner .rule em { font-style: normal; font-family: var(--display); font-size: 15px; letter-spacing: .45em; padding-left: .45em; color: var(--accent); }
+.banner .motto { font-style: italic; color: var(--muted); font-size: 17px; }
+nav.top { display: flex; justify-content: center; gap: 4px; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 12px; position: sticky; top: 0; z-index: 50; }
+nav.top a { padding: 10px 14px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; font-family: var(--display); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+nav.top a:hover { color: var(--accent); text-decoration: none; }
+nav.top a.on { color: var(--accent); border-bottom-color: var(--gold); }
+.nav-toggle { display: none; }
+@media (max-width: 760px) {
+  header.banner { padding: 20px 14px 14px; }
+  .banner .name { letter-spacing: .08em; padding-left: .08em; }
+  .banner .rule span { width: 50px; }
+  .nav-toggle {
+    display: block; width: 100%; padding: 12px; border: 0; border-radius: 0; border-bottom: 1px solid var(--border);
+    background: var(--surface); color: var(--accent); cursor: pointer; font-weight: 400;
+    font-family: var(--display); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.55;
+    position: sticky; top: 0; z-index: 51;
+  }
+  nav.top { display: none; flex-direction: column; padding: 0; top: 47px; max-height: calc(100vh - 47px); overflow-y: auto; }
+  nav.top.open { display: flex; }
+  nav.top a { padding: 14px; text-align: center; border-bottom: 1px solid var(--border); font-size: 14px; }
+  nav.top a.on { border-bottom-color: var(--border); background: var(--accent-soft); }
+}

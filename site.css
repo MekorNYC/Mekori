@@ -166,3 +166,10 @@ nav.top a.on { border-bottom-color: var(--gold); }
 .link-card p { margin: 6px 0 10px; font-size: 15px; color: var(--muted); line-height: 1.5; }
 .link-card .go { color: var(--accent); font-weight: 700; font-size: 14px; }
 @media (max-width: 760px) { .link-cols { grid-template-columns: 1fr; gap: 12px; } }
+
+/* Sticky menu */
+nav.top { position: sticky; top: 0; z-index: 50; }
+@media (max-width: 760px) {
+  .nav-toggle { position: sticky; top: 0; z-index: 51; }
+  nav.top { top: 47px; max-height: calc(100vh - 47px); overflow-y: auto; }
+}
