@@ -21,6 +21,14 @@ window.BLOG_LINKS = [
     fit: "contain"
   },
   {
+    column: "main",
+    label: "Blog",
+    title: "Rationalist Judaism",
+    description: "Rabbi Dr. Natan Slifkin on the rationalist rabbinic tradition, from the Rambam onward, and on Judaism, science and society.",
+    url: "https://www.rationalistjudaism.com/",
+    image: "https://substackcdn.com/image/fetch/$s_!uc7R!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F417af106-a6e0-4ddf-bf90-cb43094b1603_1280x1280.png"
+  },
+  {
     column: "odds",
     label: "Post · Postkahanism",
     title: "Mekorism: Hipster Rambamism “for those who dare to think”",
